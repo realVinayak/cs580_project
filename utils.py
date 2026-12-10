@@ -128,3 +128,12 @@ def dump_table(table: Table):
 
     combined = '\n'.join(all_info)
     return combined
+
+def convert_to_table(result, columns, name="join_result"):
+    final_join_rows = []
+    for tup in result:
+        row = Row()
+        for col, value in zip(columns, tup):
+            setattr(row, col, value)
+        final_join_rows.append(row)
+    return Table(name, final_join_rows, columns)
