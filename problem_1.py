@@ -1,5 +1,6 @@
 
 
+from time import perf_counter
 from typing import List
 
 from utils import Row, Table, dump_table, duplicate_remove, get_join_attr, just_write, make_parser, parse_args, parse_tables
@@ -50,8 +51,9 @@ def process_join(tables: List[Table]):
             set_values(join_result_row, right_columns, right_side.rows[right_idx])
             join_rows.append(join_result_row)
 
-    # Need to perform a dup check to see if the values already exist.
-    final_join_rows = duplicate_remove(join_rows, new_table_columns)
+    # # Need to perform a dup check to see if the values already exist.
+    # final_join_rows = duplicate_remove(join_rows, new_table_columns)
+    final_join_rows = join_rows
     join_result_table = Table(
         f"join_{left_side.name}_{right_side.name}",
         final_join_rows,
@@ -66,9 +68,13 @@ def main():
     problem_parse_tables = parse_tables(parsed.data_dir)
     print("Read the tables!: ", problem_parse_tables)
     print("Performing the join!")
+    _timer_start = perf_counter()
     join_table = process_join(problem_parse_tables)
+    _timer_end = perf_counter()
+    join_time = (_timer_end - _timer_start)
     print("Dumping the result to: ", parsed.out_result)
-    join_table_str = dump_table(join_table)
+    print("Join Result: ", join_table, f"Took: {join_time}s")
+    join_table_str = dump_table(join_table, [f'Join Result Time: {join_time}'])
     just_write(parsed.out_result, join_table_str)
     print("Finished!")
 

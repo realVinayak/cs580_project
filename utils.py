@@ -111,11 +111,14 @@ def duplicate_remove(rows: List[Row], columns: List[str]):
     return final_rows
 
 
-def dump_table(table: Table):
+def dump_table(table: Table, extra_meta: list[str] = None):
+    if extra_meta is None:
+        extra_meta = []
     meta_info = [
         f"Table Name: {table.name}",
         f"Columns: {table.columns}",
-        f"Row Count: {len(table.rows)}"
+        f"Row Count: {len(table.rows)}",
+        *extra_meta
     ]
 
     all_info = [*meta_info, '#################################']

@@ -21,7 +21,7 @@ def main():
         join_time += (_timer_end - _timer_start)
     print("Dumping the result to: ", parsed.out_result)
     print("Join Result: ", last_result, f"Took: {join_time}s")
-    join_table_str = dump_table(last_result)
+    join_table_str = dump_table(last_result, [f'Join Result Time: {join_time}'])
     just_write(parsed.out_result, join_table_str)
     print("Finished!")
 
