@@ -13,6 +13,7 @@ def yannakakis(tables):
 def ghw_join(tables):
     # create a bag for the triangle: R1, R2, R3
     join_result = process_join([tables[0], tables[1]]) # R1, R2
+    #print("R1 join R2:", len(join_result.rows))
     pairs = {(getattr(r, "a1"), getattr(r, "a3")) for r in tables[2].rows} # filter for R3
     join_result.rows = [r for r in join_result.rows if (getattr(r, "a1"), getattr(r, "a3")) in pairs]
     updated = [join_result] + tables[3:]

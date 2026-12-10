@@ -1,5 +1,7 @@
 from utils import dump_table, just_write, make_parser, parse_args, parse_tables, convert_to_table
 from time import perf_counter
+from collections import Counter
+stats = Counter()
 
 attr = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8', 'a9', 'a10']
 
@@ -33,6 +35,7 @@ def build_index(R):
 def genericjoin(attr, nodes, hash):
     if len(attr) == 1:
         values = intersect([nodes[R.name] for R in hash[attr[0]]])
+        #stats[attr[0]] += len(values)
         return [(v,) for v in values] 
 
     I = attr[0]
@@ -69,6 +72,7 @@ def main():
     print("Performing Generic Join...")
     join_table = convert_to_table(genericjoin(attr, nodes, hash), attr, name="generic_join")
     join_time = round(perf_counter() - start,4)
+    #print(stats)
     gj_path = out.with_stem(out.stem + "_generic_join") 
     print("Join Result: ", [tuple(getattr(r, c) for c in join_table.columns) for r in join_table.rows], f"Took: {join_time}s")
     print("Dumping the result to: ", gj_path)
