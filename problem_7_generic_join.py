@@ -38,15 +38,15 @@ def genericjoin(attr, nodes, hash):
         #stats[attr[0]] += len(values)
         return [(v,) for v in values] 
 
-    I = attr[0]
+    W = attr[0]
     J = attr[1:]
 
-    L = genericjoin([I], nodes, hash)
+    L = genericjoin([W], nodes, hash)
     out = []
 
     for (t,) in L:
         new_nodes = dict(nodes)
-        for R in hash[I]:
+        for R in hash[W]:
             if isinstance(nodes[R.name], dict):
                 new_nodes[R.name] = nodes[R.name][t]
         q_t = genericjoin(J, new_nodes, hash)
