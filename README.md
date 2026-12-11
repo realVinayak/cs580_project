@@ -61,7 +61,28 @@ Each script prints the join result, its running time, and write the results to f
 
 ## Output format
 
-Each result file contains the table name, its columns and row count, followed by one tab-separated row per output tuple.
+Each result file contains the table name, its columns and row count, followed by one tab-separated row per output tuple. Below is an example output (from `result_outputs/problem_1/problem_1_impl.txt`)
+
+```
+Table Name: join_R1_R2
+Columns: ['a', 'b', 'c']
+Row Count: 120400
+Join Result Time: 0.1500585119938478
+#################################
+a	b	c
+137	-1	239
+137	-1	91
+137	-1	212
+137	-1	228
+137	-1	283
+137	-1	133
+137	-1	51
+137	-1	225
+137	-1	265
+137	-1	44
+137	-1	252
+137	-1	84
+```
 
 
 ## Utils
