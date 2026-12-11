@@ -62,3 +62,57 @@ Each script prints the join result, its running time, and write the results to f
 ## Output format
 
 Each result file contains the table name, its columns and row count, followed by one tab-separated row per output tuple.
+
+
+## Utils
+
+Various utility functions are provided in `utils.py`. Some of the core utilities that are used for all the problems are mentioned below. First, below we explain how the Table is represented in our project:
+
+```python
+class Row: ...
+
+class Table:
+    name: str
+    rows: List[Row]
+    columns: List[str]
+```
+
+Here, each `Table` object has a name, rows (list of `Row` objects) and columns (list of `str`).
+1. `parse_table(spec: dict, path: Path) -> Table`
+This function parses the text file and returns a Table object. The `spec` defines the schema of a given table, and is taken from the provided `schema.json`, and `path` is the path to the director containing the `schema.json` file along with the text files. An example call is provided below:
+    ```python
+    spec = {
+        "file": "R1.txt",
+        "attributes": [
+            "A",
+            "B"
+        ],
+        "rows": 1000,
+        "sha256": "4536558c295c2509c3043e73ebe19544098f2074059f4ec183315b59a8f7df27"
+    }
+    table = parse_table(spec, 'data/problem1_hash_join/') # this will now contain R1.txt parsed from ./data/problem1_hash_join/
+    ```
+
+2. `dump_table(table: Table, extra_meta: list[str] = None)`
+This function simply returns string representation of the input table (along with optional extra meta information provided) which includes the rows of the table. This representation also includes the table name, columns, row count, followed by the tuples. Here is an slice of the string representation for `problem_1` (provided in `result_outputs/problem_1/problem_1_impl.txt`).
+    ```
+    Table Name: join_R1_R2
+    Columns: ['a', 'b', 'c']
+    Row Count: 120400
+    Join Result Time: 0.1500585119938478
+    #################################
+    a	b	c
+    137	-1	239
+    137	-1	91
+    137	-1	212
+    137	-1	228
+    137	-1	283
+    137	-1	133
+    137	-1	51
+    137	-1	225
+    137	-1	265
+    137	-1	44
+    137	-1	252
+    137	-1	84
+    ```
+
